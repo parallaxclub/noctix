@@ -1,0 +1,122 @@
+<Window x:Class="NoctixApp.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        Title="Настройки" Width="560" SizeToContent="Height" MaxHeight="760"
+        Background="Black" Foreground="White" FontFamily="{StaticResource UiFont}"
+        WindowStyle="None" ResizeMode="NoResize" ShowInTaskbar="False"
+        WindowStartupLocation="CenterOwner" AllowDrop="True"
+        UseLayoutRounding="True" SnapsToDevicePixels="True"
+        DragOver="Window_DragOver" DragLeave="Window_DragLeave" Drop="Window_Drop">
+
+    <shell:WindowChrome.WindowChrome>
+        <shell:WindowChrome CaptionHeight="52" ResizeBorderThickness="0"
+                            GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False"/>
+    </shell:WindowChrome.WindowChrome>
+
+    <Border x:Name="Frame" BorderBrush="{StaticResource Dim}" BorderThickness="1">
+        <Grid>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="52"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Text="НАСТРОЙКИ" FontSize="12" FontWeight="Bold" Foreground="{StaticResource Muted}"
+                       VerticalAlignment="Center" Margin="28,0,0,0"/>
+            <Button Style="{StaticResource CloseButton}" Content="&#xE8BB;" Width="52" Height="52"
+                    HorizontalAlignment="Right" VerticalAlignment="Top" Click="Close_Click"/>
+
+            <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Hidden" Focusable="False">
+                <StackPanel Margin="28,4,28,28">
+
+                    <!-- ===== ОБЩИЕ ===== -->
+                    <TextBlock Text="ОБЩИЕ" FontSize="11" FontWeight="Bold" Foreground="{StaticResource Muted}" Margin="0,8,0,0"/>
+
+                    <Grid Margin="0,16,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Margin="0,0,16,0">
+                            <TextBlock Text="Сворачивать в трей при закрытии" FontSize="14"/>
+                            <TextBlock Text="Крестик прячет окно в трей, музыка продолжает играть. Выход — в меню значка в трее."
+                                       FontSize="12" Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                        </StackPanel>
+                        <CheckBox x:Name="TrayToggle" Grid.Column="1" Style="{StaticResource Switch}"
+                                  VerticalAlignment="Center" Click="TrayToggle_Click"/>
+                    </Grid>
+
+                    <Grid Margin="0,18,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="Auto"/>
+                        </Grid.ColumnDefinitions>
+                        <StackPanel Margin="0,0,16,0">
+                            <TextBlock Text="Запускать вместе с Windows" FontSize="14"/>
+                            <TextBlock Text="NOCTIX стартует сразу в трее, без окна."
+                                       FontSize="12" Foreground="{StaticResource Muted}" TextWrapping="Wrap" Margin="0,3,0,0"/>
+                        </StackPanel>
+                        <CheckBox x:Name="AutostartToggle" Grid.Column="1" Style="{StaticResource Switch}"
+                                  VerticalAlignment="Center" Click="AutostartToggle_Click"/>
+                    </Grid>
+
+                    <Rectangle Height="1" Fill="{StaticResource Line}" Margin="0,26,0,0"/>
+
+                    <!-- ===== РЕЗЕРВНАЯ КОПИЯ ===== -->
+                    <TextBlock Text="РЕЗЕРВНАЯ КОПИЯ" FontSize="11" FontWeight="Bold" Foreground="{StaticResource Muted}" Margin="0,22,0,0"/>
+                    <TextBlock Text="Сайты, игры, громкость и порядок иконок сохраняются в один файл. Если удалишь NOCTIX и поставишь заново — импортируй этот файл, и всё вернётся. Файл или папку с настройками можно просто перетащить в это окно."
+                               FontSize="12.5" Foreground="{StaticResource Muted}" TextWrapping="Wrap" LineHeight="19" Margin="0,12,0,0"/>
+
+                    <WrapPanel Margin="0,16,0,0">
+                        <Button Content="Экспорт" Style="{StaticResource GhostButton}" Margin="0,0,8,8" Click="Export_Click"/>
+                        <Button Content="Импорт из файла" Style="{StaticResource GhostButton}" Margin="0,0,8,8" Click="ImportFile_Click"/>
+                        <Button Content="Импорт из папки" Style="{StaticResource GhostButton}" Margin="0,0,8,8" Click="ImportFolder_Click"/>
+                        <Button Content="Папка данных" Style="{StaticResource GhostButton}" Margin="0,0,0,8" Click="OpenDataFolder_Click"/>
+                    </WrapPanel>
+                    <TextBlock x:Name="BackupStatus" FontSize="12.5" TextWrapping="Wrap" Margin="0,2,0,0" Visibility="Collapsed"/>
+                    <TextBlock x:Name="DataPathText" FontSize="11.5" Foreground="{StaticResource Dim}" TextWrapping="Wrap" Margin="0,6,0,0"/>
+
+                    <Rectangle Height="1" Fill="{StaticResource Line}" Margin="0,26,0,0"/>
+
+                    <!-- ===== О ПРОГРАММЕ ===== -->
+                    <TextBlock Text="О ПРОГРАММЕ" FontSize="11" FontWeight="Bold" Foreground="{StaticResource Muted}" Margin="0,22,0,0"/>
+
+                    <StackPanel Orientation="Horizontal" Margin="0,18,0,0">
+                        <Viewbox Width="46" Height="46" VerticalAlignment="Center">
+                            <Grid Width="100" Height="100">
+                                <Path Fill="White" Data="{StaticResource LogoGeometry}"/>
+                            </Grid>
+                        </Viewbox>
+                        <StackPanel Margin="16,0,0,0" VerticalAlignment="Center">
+                            <TextBlock x:Name="AppNameText" FontSize="20" FontWeight="Bold"/>
+                            <TextBlock x:Name="VersionText" FontSize="12.5" Foreground="{StaticResource Muted}" Margin="0,2,0,0"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <Grid Margin="0,18,0,0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="120"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="Auto"/>
+                        </Grid.RowDefinitions>
+                        <TextBlock Grid.Row="0" Text="Версия" FontSize="13" Foreground="{StaticResource Muted}"/>
+                        <TextBlock Grid.Row="0" Grid.Column="1" x:Name="VersionValue" FontSize="13"/>
+                        <TextBlock Grid.Row="1" Text="Разработчик" FontSize="13" Foreground="{StaticResource Muted}" Margin="0,8,0,0"/>
+                        <TextBlock Grid.Row="1" Grid.Column="1" x:Name="DeveloperValue" FontSize="13" Margin="0,8,0,0"/>
+                        <TextBlock Grid.Row="2" Text="Бренд" FontSize="13" Foreground="{StaticResource Muted}" Margin="0,8,0,0"/>
+                        <TextBlock Grid.Row="2" Grid.Column="1" x:Name="BrandValue" FontSize="13" Margin="0,8,0,0"/>
+                    </Grid>
+
+                    <WrapPanel Margin="0,20,0,0">
+                        <Button Content="Папка программы" Style="{StaticResource GhostButton}" Margin="0,0,8,0" Click="OpenProgramFolder_Click"/>
+                        <Button Content="Файл ошибок" Style="{StaticResource GhostButton}" Click="OpenErrorLog_Click"/>
+                    </WrapPanel>
+                </StackPanel>
+            </ScrollViewer>
+        </Grid>
+    </Border>
+</Window>

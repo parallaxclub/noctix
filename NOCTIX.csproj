@@ -1,0 +1,36 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <!-- WinForms подключён только ради значка в трее (NotifyIcon) -->
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>disable</Nullable>
+    <AssemblyName>NOCTIX</AssemblyName>
+    <RootNamespace>NoctixApp</RootNamespace>
+    <ApplicationIcon>noctix.ico</ApplicationIcon>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+
+    <!-- Данные, которые видно в свойствах exe -->
+    <Product>NOCTIX</Product>
+    <Company>PARALLAX CLUB</Company>
+    <Authors>Dizmoralkin</Authors>
+    <Description>NOCTIX — чёрно-белый хаб для музыки, Discord, сайтов и игр</Description>
+    <Copyright>© 2026 PARALLAX CLUB</Copyright>
+    <Version>0.2.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- WinForms тянет за собой свои using'и, из-за которых Button, Application и т.п. становятся неоднозначными -->
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Resource Include="noctix.ico" />
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.*" />
+  </ItemGroup>
+
+</Project>

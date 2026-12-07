@@ -1,0 +1,17 @@
+# build output
+bin/
+obj/
+publish/
+dist/
+installer/
+*.zip
+
+# IDE
+.vs/
+.vscode/
+*.user
+*.suo
+
+# OS
+Thumbs.db
+.DS_Store
